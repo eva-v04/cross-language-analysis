@@ -5,6 +5,7 @@ import json
 from django.tasks import task
 from django.conf import settings
 from .models import Analyses, User, Notification
+import shutil
 
 
 @task
@@ -34,12 +35,49 @@ def run_gasket_analysis(package_name, package_version=None, analysis_id=None):
         # Τρέχουμε χωρίς check=True για να μην καταρρέει αυτόματα αν το αρχείο υπάρχει
         subprocess.run(cmd, cwd=settings.BASE_DIR)
 
-        # Βήμα 2: Ολοκλήρωση
+        gasket_folder = os.path.join(
+            settings.BASE_DIR,
+            'static',
+            f'gasket_analysis_{package_name}_{version_param}'
+        )
+        expected_bridges_file = os.path.join(gasket_folder, f'bridges_{package_name}.json')
+
+        bridges_found = False
+        if os.path.exists(expected_bridges_file) and os.path.getsize(expected_bridges_file) > 0:
+            try:
+                with open(expected_bridges_file, 'r', encoding='utf-8') as f:
+                    data = json.load(f)
+                    if data.get('bridges') and len(data['bridges']) > 0:
+                        bridges_found = True
+            except Exception:
+                bridges_found = False
+
+        if not bridges_found:
+            # 1. Διαγράφουμε τον άδειο φάκελο από το static
+            if os.path.exists(gasket_folder):
+                shutil.rmtree(gasket_folder, ignore_errors=True)
+
+            # 2. Σημειώνουμε την ανάλυση ως failed ώστε να φαίνεται στο Ιστορικό, αλλά να ΜΗΝ πιάνεται ως cache
+            analysis.status = 'failed'
+            analysis.progress = 0
+            analysis.current_step = "No bridges found (or package failed to build)"
+            analysis.save()
+
+            Notification.objects.create(
+                user=analysis.user,
+                analysis=analysis,
+                message=f"No bridges found for {package_name} ({version_param}).",
+                title="Gasket Analysis - No Bridges",
+                link="/analyses/"
+            )
+            return f"No bridges found for {package_name}; marked as failed."
+
+        # Αν ΒΡΕΘΗΚΑΝ bridges, συνεχίζει κανονικά στην αποθήκευση:
         analysis.progress = 100
         analysis.current_step = "Completed!"
         analysis.status = 'completed'
         analysis.save()
-
+        
         Notification.objects.create(
             user=analysis.user,
             analysis=analysis,

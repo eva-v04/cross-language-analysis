@@ -16,28 +16,36 @@ from django.contrib.auth import authenticate, login
 from .tasks import run_gasket_analysis, run_jelly_analysis, run_cross_language_analysis
 from django.tasks import task
 
-import json
 from django.http import JsonResponse
 
-from .statistics import generate_full_stats
 from .statistics import generate_full_stats, get_matplotlib_graph, get_matplotlib_bar_graph
 
-
 from django.utils import timezone
+from datetime import timedelta
 
 from .cross_statistics import generate_cross_language_stats, get_cross_reachability_barchart
 
 import requests
 from django.http import JsonResponse
 from django.core.cache import cache
+
+import urllib.parse
+
+def get_current_user(request):
+    user_id = request.session.get('user_id')
+    if user_id:
+        user = User.objects.filter(id=user_id).first()
+        if user:
+            return user
+    return {'username': 'Guest'}
+
 def homepage(request):
     return render(request, 'homepage.html')
 
 
 def callgraph(request):
     form = AnalysisForm(request.POST)            
-    user_id = request.session.get('user_id')
-    current_user = User.objects.get(id=user_id) if user_id else {'username': 'Guest'}
+    current_user = get_current_user(request)
     return render(request, 'callgraph.html', {'form': form, 'user': current_user})
 
 
@@ -55,6 +63,19 @@ def start_jelly_ajax(request):
             analysis_type='jelly',
             status='completed'
         ).first()
+
+        if existing_analysis:
+            jelly_json = os.path.join(
+                settings.BASE_DIR, 'static',
+                f'analysis_{package}_{version}', f'{package}.json'
+            )
+            if not (os.path.exists(jelly_json) and os.path.getsize(jelly_json) > 0):
+                Analyses.objects.filter(
+                    package_name=package,
+                    package_version=version,
+                    analysis_type='jelly'
+                ).delete()
+                existing_analysis = None
 
         if existing_analysis:
             new_analysis = Analyses.objects.create(
@@ -101,7 +122,7 @@ def start_jelly_ajax(request):
 
 
 def results(request, analysis_id):
-    analysis = Analyses.objects.get(id=analysis_id)
+    analysis = Analyses.objects.filter(id=analysis_id).first()
     if not analysis:
         return HttpResponse("Analysis not found.", status=404)
 
@@ -130,8 +151,7 @@ def gasket(request):
         form = AnalysisForm(request.POST) 
         user_id = request.session.get('user_id')
 
-    user_id = request.session.get('user_id')
-    current_user = User.objects.get(id=user_id) if user_id else {'username': 'Guest'}
+    current_user = get_current_user(request)
     
     return render(request, 'gasket.html', {
         'form': form,
@@ -153,6 +173,32 @@ def start_gasket_ajax(request):
             analysis_type='gasket',
             status='completed'
         ).first()
+        # Επιβεβαίωση ότι υπάρχει όντως έγκυρο JSON με bridges στον δίσκο
+        valid_cache = False
+        if existing_analysis:
+            bridges_file = os.path.join(
+                settings.BASE_DIR,
+                'static',
+                f'gasket_analysis_{package}_{version}',
+                f'bridges_{package}.json'
+            )
+            if os.path.exists(bridges_file) and os.path.getsize(bridges_file) > 0:
+                try:
+                    with open(bridges_file, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                        if data.get('bridges') and len(data['bridges']) > 0:
+                            valid_cache = True
+                except Exception:
+                    valid_cache = False
+
+            if not valid_cache:
+                # Σβήνουμε τις παλιές κενές εγγραφές από τη βάση ώστε να ξανατρέξει
+                Analyses.objects.filter(
+                    package_name=package,
+                    package_version=version,
+                    analysis_type='gasket'
+                ).delete()
+                existing_analysis = None
 
         if existing_analysis:
             new_analysis = Analyses.objects.create(
@@ -293,30 +339,25 @@ def signup(request):
 
 
 def login_view(request):
-    error_message = None  # Αρχικοποίηση του μηνύματος λάθους
+    error_message = None 
     if request.method == 'POST':
         form = LoginForm(request.POST)
         if form.is_valid():
             username = form.cleaned_data['username']
-            password = form.cleaned_data['password']           
-        try:
-            user = User.objects.get(username=username, password=password)
-            request.session['user_id'] = user.id
-            return redirect('workspace')
-        except User.DoesNotExist:
-            error_message = "Invalid username or password."
+            password = form.cleaned_data['password']
+            try:
+                user = User.objects.get(username=username, password=password)
+                request.session['user_id'] = user.id
+                return redirect('workspace')
+            except User.DoesNotExist:
+                error_message = "Invalid username or password."
     else:
         form = LoginForm()
     return render(request, 'login.html', {'form': form, 'error_message': error_message})
 
 
 def workspace(request):
-    user_id = request.session.get('user_id')
-    if user_id:
-        # Αν είναι συνδεδεμένος, παίρνουμε τα στοιχεία του
-        current_user = User.objects.get(id=user_id)
-    else:
-        current_user = {'username': 'Guest'}
+    current_user = get_current_user(request)
 
     return render(request, 'workspace.html', {'user': current_user})
 
@@ -336,43 +377,14 @@ def logout_view(request):
 
 
 def analyses(request):
-    analyses = []
-    # Παίρνουμε το ID του χρήστη από το session
-    user_id = request.session.get('user_id')
-    
-    if user_id:
-        # Φιλτράρουμε τις αναλύσεις ώστε να ανήκουν ΜΟΝΟ στον χρήστη
-        # Το .order_by('-created_at') τις βάζει από την πιο πρόσφατη στην πιο παλιά
-        current_user = User.objects.get(id=user_id)
-        analyses = Analyses.objects.filter(user_id=user_id).order_by('-date')
+    current_user = get_current_user(request)
+    if isinstance(current_user, User):
+        analyses = Analyses.objects.filter(user=current_user).order_by('-date')
     else:
-        # Αν είναι guest, δείξε μόνο αυτές που έκανε σε αυτό το session
-        current_user = {'username': 'Guest'}
         guest_ids = request.session.get('guest_analyses', [])
         analyses = Analyses.objects.filter(id__in=guest_ids).order_by('-date')
 
     return render(request, 'analyses.html', {'analyses': analyses, 'user': current_user})
-
-
-def analysis_detail(request, analysis_id):
-    # Παίρνουμε τη συγκεκριμένη ανάλυση από τη βάση
-    analysis = Analyses.objects.get(id=analysis_id)
-    
-    # Αν είναι Gasket, πήγαινε στα αποτελέσματα του Gasket
-    if analysis.analysis_type == 'gasket':
-        return redirect('gasket_results', analysis_id=analysis.id)
-
-    if analysis.analysis_type == 'jelly':
-        return redirect('results', analysis_id=analysis.id)   
-    return redirect('analyses')
-
-
-
-
-import urllib.parse
-import requests
-from django.http import JsonResponse
-from django.core.cache import cache
 
 def get_package_versions(request):
     package_name = request.GET.get('package_name', '').strip()
@@ -442,29 +454,25 @@ def check_notifications(request):
 
 
 def notifications(request):
-    user_id = request.session.get('user_id')
-
-    if user_id:
-        current_user = User.objects.get(id=user_id)
-        #notifications = Notification.objects.filter(user=current_user).order_by('-created_at')
-        user_notifications = Notification.objects.filter(user_id=user_id).order_by('-created_at')
+    current_user = get_current_user(request)
+    if isinstance(current_user, User):
+        user_notifications = Notification.objects.filter(user=current_user).order_by('-created_at')
     else:
         guest_analysis_ids = request.session.get('guest_analyses', [])
         user_notifications = Notification.objects.filter(
             analysis_id__in=guest_analysis_ids,
         ).order_by('-created_at')
 
-    # Μαρκάρουμε ως διαβασμένες
     user_notifications.filter(is_read=False).update(is_read=True)
 
     return render(request, 'notifications.html', {
         'notifications': user_notifications,
-        'user': current_user if user_id else {'username': 'Guest'}
+        'user': current_user
     })
 
 
 def download_results(request, analysis_id):
-    analysis = Analyses.objects.get(id=analysis_id)
+    analysis = Analyses.objects.filter(id=analysis_id).first()
     if not analysis:
         return HttpResponse("Analysis not found.", status=404)
 
@@ -524,8 +532,7 @@ def statistics(request, analysis_id):
 
 def cross_language(request):
     form = AnalysisForm()
-    user_id = request.session.get('user_id')
-    current_user = User.objects.get(id=user_id) if user_id else {'username': 'Guest'}
+    current_user = get_current_user(request)
     
     return render(request, 'cross_language.html', {
         'form': form,
@@ -552,6 +559,19 @@ def start_cross_language_ajax(request):
             analysis_type='cross_language',
             status='completed'
         ).first()
+
+        if existing_analysis:
+            cross_json = os.path.join(
+                settings.BASE_DIR, 'static',
+                f'cross_analysis_{package}_{version}', f'{package}.json'
+            )
+            if not (os.path.exists(cross_json) and os.path.getsize(cross_json) > 0):
+                Analyses.objects.filter(
+                    package_name=package,
+                    package_version=version,
+                    analysis_type='cross_language'
+                ).delete()
+                existing_analysis = None
 
         if existing_analysis:
             new_analysis = Analyses.objects.create(
@@ -615,7 +635,7 @@ def start_cross_language_ajax(request):
 
 
 def cross_language_results(request, analysis_id):
-    analysis = Analyses.objects.get(id=analysis_id)
+    analysis = Analyses.objects.filter(id=analysis_id).first()
     if not analysis:
         return HttpResponse("Analysis not found.", status=404)
 
@@ -639,7 +659,10 @@ def cross_language_results(request, analysis_id):
 
 
 def analysis_detail(request, analysis_id):
-    analysis = Analyses.objects.get(id=analysis_id)
+    analysis = Analyses.objects.filter(id=analysis_id).first()
+
+    if not analysis:
+        return redirect('analyses')
     
     if analysis.analysis_type == 'gasket':
         return redirect('gasket_results', analysis_id=analysis.id)
@@ -776,7 +799,6 @@ def get_user_notifications_ajax(request):
             'is_read': n.is_read
         })
 
-    # Μαρκάρουμε ως διαβασμένες αφού ο χρήστης βρίσκεται στη σελίδα notifications
     notifs.filter(is_read=False).update(is_read=True)
 
     return JsonResponse({'notifications': data})
