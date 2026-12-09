@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="el">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'base.css' %}">
-    
+
     <style>
         .notif-card {
             background: var(--bg-card);
@@ -50,13 +51,14 @@
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Unified Navbar -->
     <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <h2 class="m-0">Cross Language Analysis</h2>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: var(--glass-border);">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                style="border-color: var(--glass-border);">
                 <i class="fa-solid fa-bars" style="color: var(--text-main); font-size: 1.5rem;"></i>
             </button>
 
@@ -68,23 +70,25 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'cross_language' %}">Cross-Language</a></li>
                     <li class="nav-item"><a class="nav-link" href="/analyses">My History</a></li>
                 </ul>
-                
+
                 <div class="d-flex align-items-center">
                     <button id="theme-toggle" class="btn btn-link text-info me-3">
                         <i class="fa-solid fa-moon"></i>
                     </button>
-                    
-                    <a href="{% url 'myacc' %}" class="me-3 text-decoration-none" style="color: var(--text-main, white);">
+
+                    <a href="{% url 'myacc' %}" class="me-3 text-decoration-none"
+                        style="color: var(--text-main, white);">
                         {{ user.username }} <i class="fa-regular fa-circle-user"></i>
                     </a>
-                    <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none" style="color: var(--text-main, white); cursor: pointer;">
-                    <i class="fa-solid fa-bell"></i>
-                    <span id="notification-badge"
-                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
-                    style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
-                    {{ unread_count }}
-                </span>
-            </a>
+                    <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none"
+                        style="color: var(--text-main, white); cursor: pointer;">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="notification-badge"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
+                            {{ unread_count }}
+                        </span>
+                    </a>
 
                     <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
                 </div>
@@ -92,21 +96,20 @@
         </div>
     </nav>
 
-    <!-- Main Container -->
     <div class="container my-5">
         <div class="hero-banner mb-4">
-            
+
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h1 class="fw-bold mb-1">Notifications & Activity</h1>
-                    <p class="fw-medium mb-1" >Track the progress of your tasks and view detailed results of your analyses.</p>
+                    <p class="fw-medium mb-1">Track the progress of your tasks and view detailed results of your
+                        analyses.</p>
                 </div>
                 <a href="/analyses" class="btn btn-outline-info rounded-pill px-3 py-2 fw-semibold">
                     <i class="fa-solid fa-layer-group me-1"></i> All Analyses
                 </a>
             </div>
 
-            <!-- LIVE ACTIVE ANALYSES SECTION (Εμφανίζεται μόνο όταν υπάρχουν ενεργά tasks) -->
             <div id="active-analyses-wrapper" style="display: none;" class="mb-4">
                 <h5 class="fw-bold mb-3 text-info d-flex align-items-center">
                     <i class="fa-solid fa-spinner fa-spin me-2"></i>Active Analyses
@@ -115,59 +118,98 @@
                 <hr class="border-secondary opacity-25 my-4">
             </div>
 
-            <!-- NOTIFICATIONS HISTORY SECTION (Δυναμική λίστα μέσω AJAX) -->
             <h5 class="fw-bold mb-3 d-flex align-items-center">
                 <i class="fa-solid fa-clock-rotate-left text-warning me-2"></i>Notifications History
             </h5>
 
-            <div id="notifications-history-container" class="d-flex flex-column gap-3">
-                {% if notifications %}
-                    {% for notification in notifications %}
-                        <a href="{% if notification.link %}{{ notification.link }}{% else %}#{% endif %}" class="text-decoration-none">
-                            <div class="notif-card d-flex align-items-start gap-3">
+            
+<div id="notifications-history-container" class="d-flex flex-column gap-3">
+
+    {% if notifications %}
+
+        {% for notification in notifications %}
+
+            <a href="{% if notification.link %}{{ notification.link }}{% else %}#{% endif %}"
+               class="text-decoration-none">
+
+                <div class="notif-card d-flex align-items-start gap-3">
+
+                    {% if "Failed" in notification.title or "Error" in notification.title or "απέτυχε" in notification.message %}
+
+                        <div class="notif-badge-icon bg-danger bg-opacity-10 text-danger flex-shrink-0">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+
+                    {% else %}
+
+                        <div class="notif-badge-icon bg-success bg-opacity-10 text-success flex-shrink-0">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="flex-grow-1">
+
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+
+                            <div class="d-flex align-items-center gap-2">
+
+                                <h6 class="fw-bold m-0 {% if 'Failed' in notification.title or 'Error' in notification.title or 'απέτυχε' in notification.message %}text-danger{% else %}text-info{% endif %}">
+                                    {{ notification.title }}
+                                </h6>
+
                                 {% if "Failed" in notification.title or "Error" in notification.title or "απέτυχε" in notification.message %}
-                                    <div class="notif-badge-icon bg-danger bg-opacity-10 text-danger flex-shrink-0">
-                                        <i class="fa-solid fa-circle-xmark"></i>
-                                    </div>
+
+                                    <span class="badge bg-danger text-light rounded-pill"
+                                          style="font-size: 0.65rem;">
+                                        FAILED
+                                    </span>
+
                                 {% else %}
-                                    <div class="notif-badge-icon bg-success bg-opacity-10 text-success flex-shrink-0">
-                                        <i class="fa-solid fa-circle-check"></i>
-                                    </div>
+
+                                    <span class="badge bg-success text-light rounded-pill"
+                                          style="font-size: 0.65rem;">
+                                        COMPLETED
+                                    </span>
+
                                 {% endif %}
 
-                                <div class="flex-grow-1">
-                                    <div class="d-flex justify-content-between align-items-center mb-1">
-                                        <div class="d-flex align-items-center gap-2">
-                                            <h6 class="fw-bold m-0 {% if 'Failed' in notification.title %}text-danger{% else %}text-info{% endif %}">
-                                                {{ notification.title }}
-                                            </h6>
-                                            {% if "Failed" in notification.title %}
-                                                <span class="badge bg-danger text-light rounded-pill" style="font-size: 0.65rem;">FAILED</span>
-                                            {% else %}
-                                                <span class="badge bg-success text-light rounded-pill" style="font-size: 0.65rem;">COMPLETED</span>
-                                            {% endif %}
-                                        </div>
-                                        <small class="text-muted">{{ notification.created_at|timesince }} ago</small>
-                                    </div>
-                                    <p class="notif-msg mb-0 mt-1">{{ notification.message }}</p>
-                                </div>
                             </div>
-                        </a>
-                    {% endfor %}
-                {% else %}
-                    <div class="alert alert-secondary text-center rounded-3 p-4 mb-0">
-                        <i class="fa-regular fa-bell-slash fs-4 d-block mb-2 text-muted"></i>
-                        No previous notifications.
+
+                            <small class="text-muted">
+                                {{ notification.created_at|timesince }} ago
+                            </small>
+
+                        </div>
+
+                        <p class="notif-msg mb-0 mt-1">
+                            {{ notification.message }}
+                        </p>
+
                     </div>
-                {% endif %}
-            </div>
+                </div>
+
+            </a>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-secondary text-center rounded-3 p-4 mb-0">
+            <i class="fa-regular fa-bell-slash fs-4 d-block mb-2 text-muted"></i>
+            No previous notifications.
+        </div>
+
+    {% endif %}
+
+</div>
+
 
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Theme Toggle Script -->
+
     <script>
         const btn = document.getElementById('theme-toggle');
         const icon = btn.querySelector('i');
@@ -192,21 +234,19 @@
         }
     </script>
 
-    <!-- Unified Polling Script -->
     <script>
-        // Έλεγχος & Προβολή Ενεργών Αναλύσεων (Progress Bar & Cancel)
         function checkActiveAnalyses() {
             fetch('/ajax/active-analyses/')
-            .then(response => response.json())
-            .then(data => {
-                const wrapper = document.getElementById('active-analyses-wrapper');
-                const container = document.getElementById('active-analyses-container');
-                
-                if (data.active_analyses && data.active_analyses.length > 0) {
-                    wrapper.style.display = 'block';
-                    let html = '';
-                    data.active_analyses.forEach(item => {
-                        html += `
+                .then(response => response.json())
+                .then(data => {
+                    const wrapper = document.getElementById('active-analyses-wrapper');
+                    const container = document.getElementById('active-analyses-container');
+
+                    if (data.active_analyses && data.active_analyses.length > 0) {
+                        wrapper.style.display = 'block';
+                        let html = '';
+                        data.active_analyses.forEach(item => {
+                            html += `
                             <div class="notif-card mb-3 p-3 border-info border-opacity-50" id="active-card-${item.id}">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <div>
@@ -232,44 +272,43 @@
                                 </div>
                             </div>
                         `;
-                    });
-                    container.innerHTML = html;
-                } else {
-                    wrapper.style.display = 'none';
-                    container.innerHTML = '';
-                }
-            })
-            .catch(err => console.error("Error fetching active analyses:", err));
+                        });
+                        container.innerHTML = html;
+                    } else {
+                        wrapper.style.display = 'none';
+                        container.innerHTML = '';
+                    }
+                })
+                .catch(err => console.error("Error fetching active analyses:", err));
         }
 
-        // Ζωντανή Ενημέρωση Ιστορικού Ειδοποιήσεων
         function fetchNotificationHistory() {
             fetch('/ajax/get-notifications/')
-            .then(res => res.json())
-            .then(data => {
-                const historyContainer = document.getElementById('notifications-history-container');
-                if (!historyContainer || !data.notifications) return;
+                .then(res => res.json())
+                .then(data => {
+                    const historyContainer = document.getElementById('notifications-history-container');
+                    if (!historyContainer || !data.notifications) return;
 
-                if (data.notifications.length === 0) {
-                    historyContainer.innerHTML = `
+                    if (data.notifications.length === 0) {
+                        historyContainer.innerHTML = `
                         <div class="alert alert-secondary text-center rounded-3 p-4 mb-0">
                             <i class="fa-regular fa-bell-slash fs-4 d-block mb-2 text-muted"></i>
-                            Δεν υπάρχουν παλαιότερες ειδοποιήσεις.
+                            No previous notifications.
                         </div>
                     `;
-                    return;
-                }
+                        return;
+                    }
 
-                let html = '';
-                data.notifications.forEach(n => {
-                    const isFail = n.title.includes('Failed') || n.title.includes('Error') || n.message.includes('απέτυχε') || n.title.includes('Cancelled');
-                    const iconBg = isFail ? 'bg-danger text-danger' : 'bg-success text-success';
-                    const iconClass = isFail ? 'fa-circle-xmark' : 'fa-circle-check';
-                    const badgeClass = isFail ? 'bg-danger' : 'bg-success';
-                    const statusText = isFail ? 'FAILED / CANCELLED' : 'COMPLETED';
-                    const titleColor = isFail ? 'text-danger' : 'text-info';
+                    let html = '';
+                    data.notifications.forEach(n => {
+                        const isFail = n.title.includes('Failed') || n.title.includes('Error') || n.title.includes('Cancelled');
+                        const iconBg = isFail ? 'bg-danger text-danger' : 'bg-success text-success';
+                        const iconClass = isFail ? 'fa-circle-xmark' : 'fa-circle-check';
+                        const badgeClass = isFail ? 'bg-danger' : 'bg-success';
+                        const statusText = isFail ? 'FAILED / CANCELLED' : 'COMPLETED';
+                        const titleColor = isFail ? 'text-danger' : 'text-info';
 
-                    html += `
+                        html += `
                         <a href="${n.link || '#'}" class="text-decoration-none">
                             <div class="notif-card d-flex align-items-start gap-3">
                                 <div class="notif-badge-icon ${iconBg} bg-opacity-10 flex-shrink-0">
@@ -288,19 +327,17 @@
                             </div>
                         </a>
                     `;
-                });
-                historyContainer.innerHTML = html;
+                    });
+                    historyContainer.innerHTML = html;
 
-                // Μηδενισμός του κόκκινου badge στο navbar εφόσον βρίσκεσαι στη σελίδα
-                const badge = document.getElementById('notification-badge');
-                if (badge) badge.style.display = 'none';
-            })
-            .catch(err => console.error("Error updating notifications history:", err));
+                    const badge = document.getElementById('notification-badge');
+                    if (badge) badge.style.display = 'none';
+                })
+                .catch(err => console.error("Error updating notifications history:", err));
         }
 
-        // Ακύρωση Ανάλυσης
         function cancelAnalysis(analysisId) {
-            if (!confirm("Είστε σίγουροι ότι θέλετε να ακυρώσετε αυτή την ανάλυση;")) return;
+            if (!confirm("Are you sure you want to cancel this analysis?")) return;
 
             const formData = new FormData();
             formData.append('analysis_id', analysisId);
@@ -312,22 +349,22 @@
                 headers: { 'X-CSRFToken': csrfToken },
                 body: formData
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.status === 'success') {
-                    checkActiveAnalyses();
-                    fetchNotificationHistory();
-                } else {
-                    alert(data.message || "Failed to cancel analysis.");
-                }
-            })
-            .catch(err => console.error("Error cancelling analysis:", err));
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        checkActiveAnalyses();
+                        fetchNotificationHistory();
+                    } else {
+                        alert(data.message || "Failed to cancel analysis.");
+                    }
+                })
+                .catch(err => console.error("Error cancelling analysis:", err));
         }
 
-        // Εκκίνηση Polling κάθε 3 δευτερόλεπτα
         checkActiveAnalyses();
         setInterval(checkActiveAnalyses, 3000);
         setInterval(fetchNotificationHistory, 3000);
     </script>
 </body>
+
 </html>

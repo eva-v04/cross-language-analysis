@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="el">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,57 +9,61 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'base.css' %}">
-    
+
 </head>
+
 <body>
     <nav class="navbar navbar-expand-lg">
-    <div class="container-fluid">
-        <h2>Cross Language Analysis</h2>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color: var(--glass-border);">
-            <i class="fa-solid fa-bars" style="color: var(--text-main); font-size: 1.5rem;"></i>
-        </button>
+        <div class="container-fluid">
+            <h2>Cross Language Analysis</h2>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                style="border-color: var(--glass-border);">
+                <i class="fa-solid fa-bars" style="color: var(--text-main); font-size: 1.5rem;"></i>
+            </button>
 
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav me-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'workspace' %}">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'callgraph' %}">Jelly Analysis</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'gasket' %}">Gasket Bridges</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'cross_language' %}">Cross-Language</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/analyses">My History</a>
-                </li>
-            </ul>
-            
-            <div class="d-flex align-items-center">
-                <button id="theme-toggle" class="btn btn-link text-info me-3">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-                
-                 <a href="{% url 'myacc' %}" class="me-3 text-decoration-none" style="color: var(--text-main, white);">
-                            {{ user.username }} <i class="fa-regular fa-circle-user"></i>
-                        </a>
-                        <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none" style="color: var(--text-main, white); cursor: pointer;">
-                    <i class="fa-solid fa-bell"></i>
-                    <span id="notification-badge"
-                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
-                    style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
-                    {{ unread_count }}
-                </span>
-            </a>
-                        </i>
-                
-                <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'workspace' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'callgraph' %}">Jelly Analysis</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'gasket' %}">Gasket Bridges</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'cross_language' %}">Cross-Language</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/analyses">My History</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <button id="theme-toggle" class="btn btn-link text-info me-3">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <a href="{% url 'myacc' %}" class="me-3 text-decoration-none"
+                        style="color: var(--text-main, white);">
+                        {{ user.username }} <i class="fa-regular fa-circle-user"></i>
+                    </a>
+                    <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none"
+                        style="color: var(--text-main, white); cursor: pointer;">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="notification-badge"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
+                            {{ unread_count }}
+                        </span>
+                    </a>
+                    </i>
+
+                    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
+                </div>
             </div>
         </div>
-    </div>
     </nav>
 
     <div class="container mt-5">
@@ -69,14 +74,13 @@
                     <i class="fas fa-tag me-1"></i> Version: {{ package_version }}
                 </p>
             </div>
-            
+
             <div class="d-flex gap-2 align-items-center">
                 <a href="{% url 'results' analysis_id=analysis_id %}" class="btn btn-main btn-sm">
                     <i class="fas fa-arrow-left me-2"></i>Back to Graph
                 </a>
-                <a href="{% static 'analysis_' %}{{ package_name }}_{{ package_version }}/stats.json" 
-                    download="{{ package_name }}_analysis.json" 
-                    class="btn btn-download-custom btn-sm">
+                <a href="{% static 'analysis_' %}{{ package_name }}_{{ package_version }}/stats.json"
+                    download="{{ package_name }}_analysis.json" class="btn btn-download-custom btn-sm">
                     <i class="fa-solid fa-file-export me-2"></i>Export Statistics file
                 </a>
             </div>
@@ -113,125 +117,126 @@
                 </div>
             </div>
 
-        <div class="glass-card p-4 text-center">
-            <h5 class="text-primary mb-3">Analysis Visualization</h5>
-    
-            <div class="chart-container pie-view">
-                <img src="data:image/png;base64,{{ chart_packages }}" class="img-fluid" alt="Pie Chart">
-            </div>
-    
-            <div class="chart-container bar-view" style="display: none;">
-                <img src="data:image/png;base64,{{ bar_packages }}" class="img-fluid" alt="Bar Chart">
-            </div>
-        </div>
-    
-    <h4 class="level-title">2. File-Level Analysis</h4>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="glass-card p-4 text-center">
-                    <p class="stat-label">Total Files</p>
-                    <h2 class="stat-value text-info">{{ stats.file_stats.total_files }}</h2>
+            <div class="glass-card p-4 text-center">
+                <h5 class="text-primary mb-3">Analysis Visualization</h5>
+
+                <div class="chart-container pie-view">
+                    <img src="data:image/png;base64,{{ chart_packages }}" class="img-fluid" alt="Pie Chart">
+                </div>
+
+                <div class="chart-container bar-view" style="display: none;">
+                    <img src="data:image/png;base64,{{ bar_packages }}" class="img-fluid" alt="Bar Chart">
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="glass-card p-4 text-center border-bottom border-success">
-                    <p class="stat-label">Reachable</p>
-                    <h2 class="stat-value text-success">{{ stats.file_stats.reachable_files }}</h2>
+
+            <h4 class="level-title">2. File-Level Analysis</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <p class="stat-label">Total Files</p>
+                        <h2 class="stat-value text-info">{{ stats.file_stats.total_files }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center border-bottom border-success">
+                        <p class="stat-label">Reachable</p>
+                        <h2 class="stat-value text-success">{{ stats.file_stats.reachable_files }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <p class="stat-label">Percentage</p>
+                        <h2 class="stat-value text-accent">{{ stats.file_stats.percent }}%</h2>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="glass-card p-4 text-center">
-                    <p class="stat-label">Percentage</p>
-                    <h2 class="stat-value text-accent">{{ stats.file_stats.percent }}%</h2>
+
+            <div class="glass-card p-4 text-center">
+                <h5 class="text-primary mb-3">Analysis Visualization</h5>
+
+                <div class="chart-container pie-view">
+                    <img src="data:image/png;base64,{{ chart_files }}" class="img-fluid" alt="Pie Chart">
+                </div>
+
+                <div class="chart-container bar-view" style="display: none;">
+                    <img src="data:image/png;base64,{{ bar_files }}" class="img-fluid" alt="Bar Chart">
                 </div>
             </div>
-        </div>
 
-        <div class="glass-card p-4 text-center">
-            <h5 class="text-primary mb-3">Analysis Visualization</h5>
-    
-            <div class="chart-container pie-view">
-                <img src="data:image/png;base64,{{ chart_files }}" class="img-fluid" alt="Pie Chart">
+            <h4 class="level-title">3. Function-Level Analysis</h4>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <p class="stat-label">Total Functions</p>
+                        <h2 class="stat-value text-info">{{ stats.function_stats.total_functions }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center border-bottom border-success">
+                        <p class="stat-label">Reachable</p>
+                        <h2 class="stat-value text-success">{{ stats.function_stats.reachable_functions }}</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 text-center">
+                        <p class="stat-label">Percentage</p>
+                        <h2 class="stat-value text-info">{{ stats.function_stats.percent }}%</h2>
+                    </div>
+                </div>
+                <div class="col-12 mt-3"></div>
             </div>
-    
-            <div class="chart-container bar-view" style="display: none;">
-                <img src="data:image/png;base64,{{ bar_files }}" class="img-fluid" alt="Bar Chart">
-            </div>
-        </div>
 
-        <h4 class="level-title">3. Function-Level Analysis</h4>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="glass-card p-4 text-center">
-                    <p class="stat-label">Total Functions</p>
-                    <h2 class="stat-value text-info">{{ stats.function_stats.total_functions }}</h2>
+            <div class="glass-card p-4 text-center">
+                <h5 class="text-primary mb-3">Analysis Visualization</h5>
+
+                <div class="chart-container pie-view">
+                    <img src="data:image/png;base64,{{ chart_functions }}" class="img-fluid" alt="Pie Chart">
+                </div>
+
+                <div class="chart-container bar-view" style="display: none;">
+                    <img src="data:image/png;base64,{{ bar_functions }}" class="img-fluid" alt="Bar Chart">
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="glass-card p-4 text-center border-bottom border-success">
-                    <p class="stat-label">Reachable</p>
-                    <h2 class="stat-value text-success">{{ stats.function_stats.reachable_functions }}</h2>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="glass-card p-4 text-center">
-                    <p class="stat-label">Percentage</p>
-                    <h2 class="stat-value text-info">{{ stats.function_stats.percent }}%</h2>
-                </div>
-            </div>
-            <div class="col-12 mt-3"></div>
-        </div>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            <script>
+                const themeBtn = document.getElementById('theme-toggle');
+                const themeIcon = themeBtn.querySelector('i');
+                const body = document.body;
 
-        <div class="glass-card p-4 text-center">
-            <h5 class="text-primary mb-3">Analysis Visualization</h5>
-    
-            <div class="chart-container pie-view">
-                <img src="data:image/png;base64,{{ chart_functions }}" class="img-fluid" alt="Pie Chart">
-            </div>
-    
-            <div class="chart-container bar-view" style="display: none;">
-                <img src="data:image/png;base64,{{ bar_functions }}" class="img-fluid" alt="Bar Chart">
-            </div>
-        </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const themeBtn = document.getElementById('theme-toggle');
-        const themeIcon = themeBtn.querySelector('i');
-        const body = document.body;
+                if (localStorage.getItem('theme') === 'light') {
+                    body.classList.add('light-mode');
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                }
 
-        if (localStorage.getItem('theme') === 'light') {
-            body.classList.add('light-mode');
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-        }
+                themeBtn.addEventListener('click', () => {
+                    body.classList.toggle('light-mode');
+                    if (body.classList.contains('light-mode')) {
+                        themeIcon.classList.replace('fa-moon', 'fa-sun');
+                        localStorage.setItem('theme', 'light');
+                    } else {
+                        themeIcon.classList.replace('fa-sun', 'fa-moon');
+                        localStorage.setItem('theme', 'dark');
+                    }
+                });
+            </script>
+            <script src="{% static 'notifications.js' %}"></script>
+            <script>
+                document.getElementById('chartTypeSelector').addEventListener('change', function () {
+                    const isBar = this.value === 'bar';
 
-        themeBtn.addEventListener('click', () => {
-            body.classList.toggle('light-mode');
-            if (body.classList.contains('light-mode')) {
-                themeIcon.classList.replace('fa-moon', 'fa-sun');
-                localStorage.setItem('theme', 'light');
-            } else {
-                themeIcon.classList.replace('fa-sun', 'fa-moon');
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-    </script>
-    <script src="{% static 'notifications.js' %}"></script>
-    <script>
-        document.getElementById('chartTypeSelector').addEventListener('change', function() {
-    const isBar = this.value === 'bar';
-    
-    // Επιλογή όλων των containers
-    const pieViews = document.querySelectorAll('.pie-view');
-    const barViews = document.querySelectorAll('.bar-view');
+                    // Επιλογή όλων των containers
+                    const pieViews = document.querySelectorAll('.pie-view');
+                    const barViews = document.querySelectorAll('.bar-view');
 
-    if (isBar) {
-        pieViews.forEach(el => el.style.display = 'none');
-        barViews.forEach(el => el.style.display = 'block');
-    } else {
-        pieViews.forEach(el => el.style.display = 'block');
-        barViews.forEach(el => el.style.display = 'none');
-    }
-});
-    </script>
+                    if (isBar) {
+                        pieViews.forEach(el => el.style.display = 'none');
+                        barViews.forEach(el => el.style.display = 'block');
+                    } else {
+                        pieViews.forEach(el => el.style.display = 'block');
+                        barViews.forEach(el => el.style.display = 'none');
+                    }
+                });
+            </script>
 </body>
+
 </html>

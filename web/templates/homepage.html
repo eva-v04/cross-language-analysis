@@ -9,7 +9,6 @@
     <link rel="stylesheet" href="{% static 'base.css' %}">
     <title>Polyglot Call Graph Analyzer - Homepage</title>
     <style>
-        /* Στυλ για το κουμπί αλλαγής θέματος επάνω δεξιά */
         .theme-toggle-btn {
             position: absolute;
             top: 25px;
@@ -84,7 +83,6 @@
         const icon = btn.querySelector('i');
         const body = document.body;
 
-        // Έλεγχος αν υπάρχει αποθηκευμένη προτίμηση
         if (localStorage.getItem('theme') === 'light') {
             body.classList.add('light-mode');
             icon.classList.replace('fa-moon', 'fa-sun');

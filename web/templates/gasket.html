@@ -82,7 +82,7 @@
                     clearTimeout(timeout);
                     const packageName = this.value.trim();
                     
-                    if (packageName.length > 2) { // Ξεκινάει μετά από 3 χαρακτήρες
+                    if (packageName.length > 2) { 
                         timeout = setTimeout(() => {
                             versionSelect.innerHTML = '<option value="">Loading versions...</option>';
                             
@@ -103,7 +103,7 @@
                         .catch(err => {
                             versionSelect.innerHTML = '<option value="latest">Connection Error</option>';
                         });
-                }, 500); // Περιμένει μισό δευτερόλεπτο αφού σταματήσεις να γράφεις
+                }, 500);
             }
         });
     </script>
@@ -137,7 +137,6 @@
     const icon = btn.querySelector('i');
     const body = document.body;
 
-    // Έλεγχος αποθηκευμένης προτίμησης
     if (localStorage.getItem('theme') === 'light') {
         body.classList.add('light-mode');
         if(icon) icon.classList.replace('fa-moon', 'fa-sun');
@@ -158,12 +157,12 @@
 </script>
 <script>
 document.getElementById('gasketForm').onsubmit = function(e) {
-    e.preventDefault(); // Σταματάει το reload της σελίδας
+    e.preventDefault();
     
     const formData = new FormData(this);
     const loadingDiv = document.getElementById('loading');
     
-    loadingDiv.style.display = 'block'; // Εμφάνιση μηνύματος φόρτωσης
+    loadingDiv.style.display = 'block'; 
     this.style.opacity = '0.5';
 
     fetch('/start-gasket-ajax/', {
@@ -176,9 +175,7 @@ document.getElementById('gasketForm').onsubmit = function(e) {
     .then(response => response.json())
     .then(data => {
         if (data.status === 'success') {
-            // Αντί για redirect, ενημερώνουμε τον χρήστη
             loadingDiv.innerHTML = "<p>✅ Analysis completed! You can view the progress in the <a href='/analyses'>History</a>.</p>";
-            // Προαιρετικά: Μετά από 3 δευτερόλεπτα στείλε τον στο ιστορικό
             setTimeout(() => { window.location.href = '/analyses'; }, 3000);
         }
     })

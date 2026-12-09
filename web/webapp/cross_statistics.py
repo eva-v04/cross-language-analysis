@@ -10,15 +10,14 @@ from django.conf import settings
 
 
 def find_reachable_from_root(jelly_json, root_package_name):
-    # Κατασκευή γράφου γειτνίασης (adj)
     adj = {}
     
-    # 1. Fun2Fun Edges
+    # Fun2Fun Edges
     for caller, callee in jelly_json.get('fun2fun', []):
         caller, callee = str(caller), str(callee)
         adj.setdefault(caller, []).append(callee)
 
-    # 2. Call2Fun Resolution
+    # Call2Fun Resolution
     functions = jelly_json.get('functions', {})
     calls = jelly_json.get('calls', {})
     call2fun = jelly_json.get('call2fun', [])
@@ -44,7 +43,6 @@ def find_reachable_from_root(jelly_json, root_package_name):
     entry_files = set(jelly_json.get('entries', []))
     files = jelly_json.get('files', [])
 
-    # Εύρεση ριζών ακριβώς όπως στο Jelly: όλες οι συναρτήσεις των entry files
     roots = []
     for fid, location in functions.items():
         if isinstance(location, str) and ':' in location and not location.startswith("[Native]"):
@@ -119,12 +117,11 @@ def analyze_package_reachability(jelly_json, root_pkg_name):
                     if fid_str in reachable_fids:
                         reachable_file_indices.add(f_int)
 
-    # Υπολογισμός Πακέτων & Αρχείων ΑΠΟΚΛΕΙΣΤΙΚΑ από το Runtime Scope του Jelly
     all_packages = set()
     reachable_packages = set()
 
     for idx, file_path in enumerate(jelly_files):
-        # Κανονικοποίηση πακέτου: αν είναι scoped (π.χ. @img/sharp) κρατάμε τα 2 μέρη
+        # Normalization of package name: if it's scoped (e.g., @img/sharp) we keep both parts
         parts = file_path.split('/')
         pkg_name = f"{parts[0]}/{parts[1]}" if parts[0].startswith('@') and len(parts) > 1 else parts[0]
         
@@ -249,7 +246,7 @@ def generate_cross_language_stats(pkg, ver):
     with open(jelly_path, 'r', encoding='utf-8') as f:
         jelly_data = json.load(f)
 
-    # Υπολογισμός απευθείας πάνω στα δεδομένα του πραγματικού cross-language call graph
+    # Direct calculation on the real cross-language call graph data
     return analyze_package_reachability(jelly_data, root_pkg_name=pkg)
 
 

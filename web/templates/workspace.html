@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="el">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'base.css' %}">
 </head>
+
 <body>
 
     <nav class="navbar navbar-dark">
@@ -21,17 +23,18 @@
                 <a href="{% url 'myacc' %}" class="me-3 text-decoration-none" style="color: var(--text-main, white);">
                     {{ user.username }} <i class="fa-regular fa-circle-user"></i>
                 </a>
-                
-                <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none" style="color: var(--text-main, white); cursor: pointer;">
+
+                <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none"
+                    style="color: var(--text-main, white); cursor: pointer;">
                     <i class="fa-solid fa-bell"></i>
                     <span id="notification-badge"
-                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
-                    style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
-                    {{ unread_count }}
-                </span>
-            </a>
-                        </i>
-                    <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
+                        {{ unread_count }}
+                    </span>
+                </a>
+                </i>
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
 
             </div>
         </div>
@@ -42,9 +45,9 @@
         <p class="text-secondary">Are you ready to analyze a new package?</p>
 
         <h5 class="mb-4">SELECT ANALYSIS TYPE:</h5>
-        
+
         <div class="row g-4 mb-5">
-            
+
 
             <!-- Jelly Analysis -->
             <div class="col-md-4">
@@ -57,7 +60,7 @@
                     </div>
                 </a>
             </div>
-            
+
             <!-- Gasket Analysis -->
             <div class="col-md-4">
                 <a href="{% url 'gasket' %}" class="analysis-card-link">
@@ -89,29 +92,29 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-    const btn = document.getElementById('theme-toggle');
-    const icon = btn.querySelector('i');
-    const body = document.body;
+        const btn = document.getElementById('theme-toggle');
+        const icon = btn.querySelector('i');
+        const body = document.body;
 
-    // Έλεγχος αποθηκευμένης προτίμησης
-    if (localStorage.getItem('theme') === 'light') {
-        body.classList.add('light-mode');
-        if(icon) icon.classList.replace('fa-moon', 'fa-sun');
-    }
+        if (localStorage.getItem('theme') === 'light') {
+            body.classList.add('light-mode');
+            if (icon) icon.classList.replace('fa-moon', 'fa-sun');
+        }
 
-    if (btn) {
-        btn.addEventListener('click', () => {
-            body.classList.toggle('light-mode');
-            if (body.classList.contains('light-mode')) {
-                icon.classList.replace('fa-moon', 'fa-sun');
-                localStorage.setItem('theme', 'light');
-            } else {
-                icon.classList.replace('fa-sun', 'fa-moon');
-                localStorage.setItem('theme', 'dark');
-            }
-        });
-    }
-</script>
- <script src="{% static 'notifications.js' %}"></script>
+        if (btn) {
+            btn.addEventListener('click', () => {
+                body.classList.toggle('light-mode');
+                if (body.classList.contains('light-mode')) {
+                    icon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    icon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+        }
+    </script>
+    <script src="{% static 'notifications.js' %}"></script>
 </body>
+
 </html>
