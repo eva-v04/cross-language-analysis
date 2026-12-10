@@ -1,6 +1,6 @@
 # Building Cross-Language JavaScript Call Graphs
 
-A web-based static analysis platform for constructing cross-language (polyglot) call graphs for npm packages with native C/C++ addons (N-API / Node-API). It integrates **Gasket** (native bridge extraction), **Ghidra** (binary decompilation & native call graph generation), and **Jelly** (JavaScript static call graph analysis) into a unified **Django** web interface.
+A web-based static analysis platform for constructing cross-language (polyglot) call graphs for npm packages with native C/C++ addons (N-API / Node-API). It integrates **[Gasket](https://github.com/grgalex/gasket)** (native bridge extraction), **Ghidra** (binary decompilation & native call graph generation), and **Jelly** (JavaScript static call graph analysis) into a unified **Django** web interface.
 
 ---
 
@@ -48,13 +48,15 @@ Install the Node.js dependencies for Jelly and pull the Gasket Docker image:
 ```bash
 #jelly
 cd jelly
-npm install
+npm ci --include=dev
 npm run build
+npm link
 cd ..
 
 #gasket
 docker pull grgalex/gasket:0.1.0
 ```
+
 ### 5. Ensure Script Execution Permissions
 Make sure all shell scripts are executable:
 ```bash 
@@ -67,7 +69,7 @@ chmod +x web/analyze_gasket.sh web/analyze_jelly.sh web/analyze_cross.sh
 cd web
 python manage.py migrate
 ```
-
+---
 
 ## Running the Application
 1. Activate the virtual environment (if not already active):
@@ -81,19 +83,11 @@ python manage.py runserver
 ```
 3. Open your browser at `http://127.0.0.1:8000/`
 
-## Project Structure
-```text
-cross-language-analysis/
-├── ghidra-callgraph/       # Python wrapper & shell script for Ghidra native call graph extraction
-├── ghidra_11.2.1_PUBLIC/   # Ghidra 11.2.1 installation (not tracked in Git)
-├── jelly/                  # Modified Jelly static analyzer with cross-language bridge support
-├── web/                    # Django web application & analysis orchestration scripts
-│   ├── djangoenv/          # Python virtual environment (not tracked in Git)
-│   ├── static/             # Frontend assets & generated analysis outputs
-│   ├── webapp/             # Django views, models, and background tasks (tasks.py)
-│   ├── analyze_cross.sh    # Orchestrates cross-language analysis with Jelly
-│   ├── analyze_gasket.sh   # Runs Gasket via Docker to extract JS-to-C++ bridges
-│   └── analyze_jelly.sh    # Runs standard JavaScript call graph analysis
-├── requirements.txt        # Python dependencies (including editable ghidra-callgraph)
-└── README.md
-```
+---
+> **Academic Context:** This project was developed as an undergraduate thesis at the **Department of Informatics and Telecommunications, National and Kapodistrian University of Athens.
+> 
+> **Supervisors:**
+> * **Dimitrios Mitropoulos**
+> * **Theodoros Sotiropoulos** 
+
+---
