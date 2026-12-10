@@ -23,14 +23,20 @@ jdk-*/
 gradle-*/
 
 
-# Παραγόμενα Αποτελέσματα Αναλύσεων (Root)
+# generated analysis results
 *-withflags.html
 *-withflags.json
 *_matches.json
 sqlite*.json
 *.html
+
+#required django templates
 !web/templates/
 !web/templates/**/*.html
+
+#required jelly resources
+!jelly/resources/
+!jelly/resources/**/*.html
 
 # Jelly / Node.js
 node_modules/
