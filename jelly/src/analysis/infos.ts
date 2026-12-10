@@ -37,7 +37,6 @@ export class ModuleInfo {
     readonly functions: Set<FunctionInfo> = new Set; // functions directly inside this module
 
     loc: Location | undefined; // top-level source location, undefined if not yet analyzed
-    //isNative: boolean = false; //DEBUG: προσθέτω πεδίο για να μην έχω errors
 
     readonly hash: number;
 
@@ -102,9 +101,7 @@ export class FunctionInfo {
 
     readonly functions: Set<FunctionInfo> = new Set; // functions directly inside this function
 
-    //DEBUG
     isNative: boolean = false; 
-    //nativeUniqueId?: string; // 
 
     get packageInfo(): PackageInfo {
         return this.moduleInfo.packageInfo;
@@ -115,13 +112,10 @@ export class FunctionInfo {
         readonly loc: Location, // function source location
         readonly moduleInfo: ModuleInfo, // module containing this function
         readonly isDummyConstructor: boolean, // true if dummy constructor
-       //DEBUG
         isNative?: boolean,  // true if native function, undefined if not specified (treated as false)
-        //nativeUniqueId?: string //? για να είναι optional
     ) {
         if (isNative) {
             this.isNative = isNative;
-            //this.nativeUniqueId = nativeUniqueId;
         }
     }
 

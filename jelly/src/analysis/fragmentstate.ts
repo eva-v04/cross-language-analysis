@@ -434,8 +434,6 @@ export class FragmentState {
             mapGetSet(this.callToCalleeVars, n).add(calleeVar);
     }
     
-    //registerCall -> javascript functions
-    //registerRealNativeCallEdge ->  native functions 
     /**
      * Registers a call edge from a caller to a native callee in the call graph.
      * This is used for calls to native functions that are not analyzed.
@@ -521,43 +519,17 @@ export class FragmentState {
      * Ignored if options.externalMatches is disabled.
      */
     registerEscapingToExternal(v: ConstraintVar | undefined, n: Node, encl: FunctionInfo | ModuleInfo) {
+        // Record the caller's location to maintain a mapping from the AST node to its enclosing context
         this.saveCaller(n, encl);
-    if (v && options.externalMatches) {
-        if (encl instanceof FunctionInfo) {
-            //const funcName = encl.name || "<anonymous>";
-            //const moduleName = encl.moduleInfo.toString();
-            ///const isConstructor = encl.isDummyConstructor ? "[Constructor]" : "";
+
+        if (v && options.externalMatches) {
+            if (logger.isDebugEnabled()) {
+                logger.debug(`Values of ${v} escape to non-analyzed code at ${locationToStringWithFileAndEnd(n.loc)}`);
+            }
             
-           // callerDetails = `Function: ${funcName} ${isConstructor} in ${moduleName}`;
-        
-            //callerLocation = locationToStringWithFileAndEnd(encl.loc); 
-        } else {
-            //callerDetails = `Module Level: ${encl.toString()}`;
-            //callerLocation = locationToStringWithFileAndEnd(encl.loc);
-}
-        // Εκτύπωση εμπλουτισμένου DEBUG μηνύματος
-        //logger.info(`DEBUG [EXTERNAL_ESCAPE]`);
-        //logger.info(`  - Escape Point: line ${exitPoint}`);
-        //logger.info(`  - Caller Info: ${callerDetails}`);
-        //logger.info(`  - Caller Location: ${callerLocation}`);        if (logger.isDebugEnabled())
-        
-        //logger.debug(`Values of ${v} escape to non-analyzed code at ${locationToStringWithFileAndEnd(n.loc)}`);
-        
-        //DEBUG
-        //const callerList = this.nodeToCallers.get(n) || [];
-        const locKey = locationToStringWithFileAndEnd(n.loc);
-        const callerList = this.nodeToCallers.get(locKey as any) || [];
-        //for (const c of callers) { // χρησιμοποιούμε 'c' για να μην μπερδεύεται με το 'caller'
-            callerList.push({
-                name: encl.toString(),
-            loc: encl.loc ? locationToStringWithFileAndEnd(encl.loc) : "Unknown"
-            });
-        //}
-        //this.nodeToCallers.set(n, callerList);
-        this.nodeToCallers.set(locKey as any, callerList);
-        mapGetMap(this.maybeEscapingToExternal, v).set(n, encl);
+            mapGetMap(this.maybeEscapingToExternal, v).set(n, encl);
+        }
     }
-}
 
     /**
      * Registers an expression that is invoked at a call.
@@ -602,7 +574,6 @@ export class FragmentState {
         typ: "read" | "call", result: ConstraintVar | undefined, base: ConstraintVar | undefined,
         pck: PackageObjectToken | undefined, prop: string | undefined, node: Node, encl: FunctionInfo | ModuleInfo
     ) {
-        //DEBUG
         this.saveCaller(node, encl);
         if (typ === "read" && result && base && pck)
             this.maybeEmptyPropertyReads.push({typ, result, base, pck, prop});
@@ -938,12 +909,9 @@ export class FragmentState {
         return m;
     }
 
-    //DEBUG
     public saveCaller(n: Node, encl: FunctionInfo | ModuleInfo) {
         const locKey = locationToStringWithFileAndEnd(n.loc);
         const callerList = this.nodeToCallers.get(locKey as any) || [];
-    
-        //DEBUG
 
         const loc = encl.loc as Location;
         const module = encl instanceof FunctionInfo ? encl.moduleInfo : encl;

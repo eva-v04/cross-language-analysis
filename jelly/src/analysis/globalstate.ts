@@ -266,25 +266,23 @@ export class GlobalState {
         this.vulnerabilities?.reachedFunction(f); // TODO: move to FragmentState?
     }
 
-    //DEBUG υπεύθυνο για την καταχώρηση των native συναρτήσεων στο module, ώστε να μην δημιουργούνται διπλές εγγραφές
+    //native functions are registered in the module to avoid duplicate entries
+    /**
+     * Registers a new native FunctionInfo for a function.
+     */
     registerNativeFunctionInfo(m: ModuleInfo, n: Node, name: string | undefined): FunctionInfo {
-        //  Έλεγχος αν η native συνάρτηση έχει ήδη καταχωρηθεί στο module
         for (const fun of m.functions) {
             if (fun.isNative && fun.name === name) {
                 return fun; 
             }
         }
 
-        // Κατασκευή του FunctionInfo object αν δεν υπάρχει
-        const f = new FunctionInfo(name, n.loc!, m, false, true); //isNative = true
+        const f = new FunctionInfo(name, n.loc!, m, false, true);
         
-        // ΜΟΝΑΔΙΚΟ ID
         (f as any).id = this.functionInfos.size + 1; 
         
-        // Αποθήκευση στο map. 
         this.functionInfos.set(n as any, f);
         
-        // Προσθήκη στις συναρτήσεις του module
         m.functions.add(f);
         
         if (this.vulnerabilities) {
