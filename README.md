@@ -1,7 +1,13 @@
 # Building Cross-Language JavaScript Call Graphs
 
-A web-based static analysis platform for constructing cross-language (polyglot) call graphs for npm packages with native C/C++ addons (N-API / Node-API). It integrates **[Gasket](https://github.com/grgalex/gasket)** (native bridge extraction), **Ghidra** (binary decompilation & native call graph generation), and **Jelly** (JavaScript static call graph analysis) into a unified **Django** web interface.
+A web-based static analysis platform for constructing cross-language call graphs for npm packages with native C/C++ addons. It integrates **[Gasket](https://github.com/grgalex/gasket)** (native bridge extraction), **Ghidra** (binary decompilation & native call graph generation), and **Jelly** (JavaScript static call graph analysis) into a unified **Django** web interface.
 
+
+> This project was developed as an undergraduate thesis at the **Department of Business Administration**, National and Kapodistrian University of Athens.
+> 
+> **Supervisors:**
+> * **Dimitris Mitropoulos**
+> * **Thodoris Sotiropoulos** 
 ---
 
 ## Requirements
@@ -20,13 +26,11 @@ Before setting up the project, ensure the following are installed on your system
 ### 1. Clone the Repository
 ```bash
 git clone https://github.com/eva-v04/cross-language-analysis.git
-```
 
-```bash
 cd cross-language-analysis
 ```
 
-### 2. Set up the Python Virtual Enviroment
+### 2. Set up the Python Virtual Environment
 Create and activate the virtual environment inside the `web/` directory (expected by the analysis scripts), then install all dependencies including the local `ghidra-callgraph` package:
 
 ```bash
@@ -82,12 +86,5 @@ cd web
 python manage.py runserver
 ```
 3. Open your browser at `http://127.0.0.1:8000/`
-
----
-> **Academic Context:** This project was developed as an undergraduate thesis at the **Department of Informatics and Telecommunications, National and Kapodistrian University of Athens.
-> 
-> **Supervisors:**
-> * **Dimitrios Mitropoulos**
-> * **Theodoros Sotiropoulos** 
 
 ---

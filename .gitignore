@@ -3,7 +3,7 @@
 web/static/analysis_*/
 web/static/cross_analysis_*/
 web/static/gasket_analysis_*/
-web/static/ghidra_*.json/
+web/static/ghidra_*.json
 web/djangoenv/
 web/db.sqlite3
 web/__pycache__/
