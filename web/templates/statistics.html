@@ -142,27 +142,7 @@
                 </div>
             </div>
             <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-            <script>
-                const themeBtn = document.getElementById('theme-toggle');
-                const themeIcon = themeBtn.querySelector('i');
-                const body = document.body;
-
-                if (localStorage.getItem('theme') === 'light') {
-                    body.classList.add('light-mode');
-                    themeIcon.classList.replace('fa-moon', 'fa-sun');
-                }
-
-                themeBtn.addEventListener('click', () => {
-                    body.classList.toggle('light-mode');
-                    if (body.classList.contains('light-mode')) {
-                        themeIcon.classList.replace('fa-moon', 'fa-sun');
-                        localStorage.setItem('theme', 'light');
-                    } else {
-                        themeIcon.classList.replace('fa-sun', 'fa-moon');
-                        localStorage.setItem('theme', 'dark');
-                    }
-                });
-            </script>
+            <script src="{% static 'js-common.js' %}"></script>
             <script src="{% static 'notifications.js' %}"></script>
             <script>
                 document.getElementById('chartTypeSelector').addEventListener('change', function () {
