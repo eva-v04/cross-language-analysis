@@ -1,0 +1,537 @@
+/* --- Root Variables & Themes --- */
+:root {
+    --bg-main: #0f172a;           /* Σκοτεινό μπλε-μαύρο */
+    --bg-card: rgba(30, 41, 59, 0.7); /* Glass effect background */
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #38bdf8;           /* Cyan/Light Blue */
+    --accent: #818cf8;            /* Indigo */
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode {
+    --bg-main: #f1f5f9;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --text-main: #0f172a; /* Πολύ σκούρο μπλε/μαύρο */
+    --text-muted: #475569; /* Σκούρο γκρι */
+    --primary: #0284c7;
+    --glass-border: rgba(0, 0, 0, 0.1);
+}
+
+/* --- Global Styles --- */
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+
+    
+}
+
+/* --- Navbar Styling --- */
+/* 1. Γενικό στυλ Navbar (Κοινό και για τα δύο themes) */
+.navbar {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 2rem;
+}
+
+/* 2. Χρώματα για το DARK MODE (Όταν ΔΕΝ υπάρχει η κλάση .light-mode) */
+.navbar .nav-link, 
+.navbar h2, 
+.navbar a {
+    color: #f8fafc !important; /* Λευκό/Off-white */
+    transition: all 0.3s ease;
+}
+
+/* 3. Χρώματα για το LIGHT MODE (Μόνο όταν το body έχει .light-mode) */
+body.light-mode .navbar .nav-link, 
+body.light-mode .navbar h2, 
+body.light-mode .navbar a {
+    color: #0f172a !important; /* Μαύρο/Σκούρο μπλε */
+}
+
+/* 4. Hover εφέ (Κοινό) */
+.navbar .nav-link:hover {
+    color: var(--primary) !important;
+}
+/* --- Glassmorphism Card --- */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+
+
+/* --- Containers --- */
+.container-centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+}
+
+.centered-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* --- Buttons --- */
+.btn-main {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(56, 189, 248, 0.4);
+    color: white;
+}
+
+/* --- Analysis Cards (Workspace) --- */
+.analysis-card-link {
+    text-decoration: none !important;
+}
+
+.analysis-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.analysis-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.05);
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+
+/* --- List Group (History) --- */
+.list-group-item {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important;
+    margin-bottom: 10px;
+    border-radius: 10px !important;
+}
+
+.list-group-item:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* --- Helper text --- */
+.helper-text {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.form-control, 
+input[type="text"], 
+input[type="password"] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--text-main) !important; /* Εξασφαλίζει λευκό κείμενο σε dark mode */
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+}
+
+.input-group-text {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--primary) !important; /* Κάνει το εικονίδιο γαλάζιο για να φαίνεται */
+    border-right: none !important;
+}
+
+/* Διόρθωση για το placeholder (το αχνό κείμενο βοήθειας) */
+.form-control::placeholder {
+    color: var(--text-muted) !important;
+    opacity: 0.8;
+}
+
+/* Αφαιρούμε τις κουκκίδες από το navbar που φαίνονται στην εικόνα */
+.navbar-nav {
+    list-style: none;
+    padding-left: 0;
+    /*display: flex;
+    flex-direction: row;*/
+}
+
+/* Επιβάλλει το σωστό χρώμα στις επιλογές του dropdown βάσει του theme */
+#version_select option {
+    color: var(--text-main) !important;
+    background-color: var(--bg-main) !important;
+}
+
+/* Για να φαίνεται σωστά και το επιλεγμένο κείμενο στο κουτί */
+#version_select {
+    color: var(--text-main); 
+    background-color: var(--bg-card);
+}
+
+/* Στυλ για το Pop-up Ειδοποίησης */
+.custom-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--bg-card);
+    color: var(--text-main);
+    padding: 15px 25px;
+    border-radius: 12px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    transition: opacity 0.5s ease;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.notification-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(20, 20, 30, 0.95);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    border-left: 5px solid #00d2ff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 9999;
+    transform: translateX(120%);
+    transition: transform 0.5s ease-in-out;
+    backdrop-filter: blur(10px);
+}
+
+.notification-toast.show {
+    transform: translateX(0);
+}
+
+.notification-hover:hover {
+    background: rgba(255,255,255,0.1) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.2);
+}
+
+.btn-analysis-custom {
+    background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 50px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 210, 255, 0.3);
+    display: inline-block;
+    min-width: 250px;
+}
+
+.btn-analysis-custom:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.5);
+    background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+}
+
+.btn-analysis-custom:active {
+    transform: translateY(-1px);
+}
+
+/* Εφέ λάμψης που περνάει από πάνω */
+.btn-analysis-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    transition: all 0.5s;
+}
+
+.btn-analysis-custom:hover::before {
+    left: 100%;
+}
+
+/* --- Homepage Specific Styles --- */
+
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Κεντράρισμα οριζόντια */
+    justify-content: center; /* Κεντράρισμα κάθετα */
+    text-align: center;
+    min-height: 90vh;
+    padding: 2rem;
+}
+
+.main-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+}
+
+.benefits-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    width: 100%;
+    margin-bottom: 4rem;
+}
+
+.benefit-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.2);
+}
+
+.benefit-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.actions-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-guest {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-guest:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Γενική Βελτίωση */
+body {
+    background-color: #f8f9fa; /* Ελαφρύ φόντο για light mode */
+    transition: background-color 0.3s ease;
+}
+
+/* Glass Card Style για τα Metrics */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary, #0d6efd);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card h5 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* Πίνακας */
+.table-container {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background-color: #f1f3f5;
+}
+
+.table th {
+    padding: 15px;
+    font-weight: 600;
+    border: none;
+}
+
+.table td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Dark Mode Προσαρμογές */
+body:not(.light-mode) {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+}
+
+body:not(.light-mode) .stat-card, 
+body:not(.light-mode) .table-container {
+    background: #16213e;
+    color: white;
+}
+
+body:not(.light-mode) .table thead {
+    background-color: #0f3460;
+    color: #00d2ff;
+}
+
+.btn-download-custom {
+    background: rgba(0, 210, 255, 0.1); /* Απαλό μπλε ημιδιαφανές */
+    border: 1px solid #00d2ff;
+    color: #00d2ff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-download-custom:hover {
+    background: #00d2ff;
+    color: #1a1a2e; /* Το σκούρο χρώμα του φόντου σου */
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: #6c757d;
+    content: "/";
+}
+
+
+/* Πρόσθεσε αυτό στο base.css */
+.jelly-iframe-container {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    background: var(--bg-card); /* Ώστε να φαίνεται το blur από πίσω */
+}
+
+iframe {
+    background: transparent !important; /* Επιτρέπει στο background του container να φανεί */
+}
+
+.card-icon {
+    font-size: 2rem;
+    display: block;
+}
+
+.progress {
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 1s ease-in-out; /* Εφέ γεμίσματος κατά το φόρτωμα */
+}
+
+/* Εφέ στο hover για τις κάρτες στατιστικών */
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(0, 210, 255, 0.2);
+    border-color: var(--primary);
+}
+
+.custom-dropdown {
+    /* Χρήση των μεταβλητών που αλλάζουν ανάλογα με το theme */
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--glass-border) !important;
+    
+    /* Εφέ γυαλιού (Glassmorphism) */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Διόρθωση για τις επιλογές (options) μέσα στο μενού */
+.custom-dropdown option {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* Hover εφέ που ταιριάζει με το theme */
+.custom-dropdown:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.25);
+}

@@ -12,10 +12,13 @@ if [ -z "$package_version" ]; then
     package_version="latest"
 fi
 
-# ACTIVATE VIRTUAL ENVIRONMENT
-source /home/eva/Ptuxiakh/web/djangoenv/bin/activate
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 
-WEB_STATIC="/home/eva/Ptuxiakh/web/static"
+# ACTIVATE VIRTUAL ENVIRONMENT
+source "$SCRIPT_DIR/djangoenv/bin/activate"
+
+WEB_STATIC="$SCRIPT_DIR/static"
 OUTPUT_DIR="$WEB_STATIC/cross_analysis_${package_name}_${package_version}"
 mkdir -p "$OUTPUT_DIR"
 
@@ -31,7 +34,7 @@ OUTPUT_HTML="$OUTPUT_DIR/${package_name}.html"
 
 # Determine the target directory for analysis
 SPECIFIC_NM="$WEB_STATIC/analysis_${package_name}_${package_version}/node_modules/${package_name}"
-GLOBAL_NM="/home/eva/node_modules/${package_name}"
+GLOBAL_NM="$HOME/node_modules/${package_name}"
 
 if [ -d "$SPECIFIC_NM" ]; then
     TARGET_DIR="$SPECIFIC_NM"
@@ -44,7 +47,7 @@ fi
 echo "Target directory for Jelly analysis: $TARGET_DIR"
 
 # Change to the directory where the Jelly tool is located
-cd /home/eva/Ptuxiakh/jelly
+cd "$PROJECT_ROOT/jelly"
 
 EXTRA_ARGS=""
 

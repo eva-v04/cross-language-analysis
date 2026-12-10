@@ -1,5 +1,9 @@
 # Web App (Django)
-web/static/
+
+web/static/analysis_*/
+web/static/cross_analysis_*/
+web/static/gasket_analysis_*/
+web/static/ghidra_*.json/
 web/djangoenv/
 web/db.sqlite3
 web/__pycache__/
@@ -11,7 +15,8 @@ env/
 statistics/venv/
 
 # Ghidra & External Tools
-ghidra_*/
+ghidra_*_PUBLIC/
+ghidra_projects/
 ghidra-master/
 TempProj.rep/
 jdk-*/

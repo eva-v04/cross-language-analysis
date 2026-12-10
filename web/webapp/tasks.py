@@ -193,7 +193,7 @@ def run_cross_language_analysis(package_name, package_version=None, analysis_id=
     expected_ghidra_file = os.path.join(settings.BASE_DIR, "static", f"ghidra_{package_name}.json")
     cross_script = os.path.join(settings.BASE_DIR, "analyze_cross.sh")
     jelly_script = os.path.join(settings.BASE_DIR, "analyze_jelly.sh")
-    ghidra_script = "/home/eva/Ptuxiakh/ghidra-callgraph/ghidra.sh"
+    ghidra_script = str(settings.BASE_DIR.parent / "ghidra-callgraph" / "ghidra.sh")
 
     try:
         _update_step(analysis, 10, "Running Gasket Analysis (Extracting Bridges)...")
@@ -211,10 +211,11 @@ def run_cross_language_analysis(package_name, package_version=None, analysis_id=
         _update_step(analysis, 35, "Searching for Native .node binary...")
 
         jelly_folder = os.path.join(settings.BASE_DIR, "static", f"analysis_{package_name}_{version_param}")
+        user_node_modules = os.path.join(os.path.expanduser("~"), "node_modules", package_name)
         all_node_files = (
             glob.glob(f"{gasket_folder}/**/*.node", recursive=True)
             + glob.glob(f"{jelly_folder}/**/*.node", recursive=True)
-            + glob.glob(f"/home/eva/node_modules/{package_name}/**/*.node", recursive=True)
+            + glob.glob(f"{user_node_modules}/**/*.node", recursive=True)
         )
 
         has_node = bool(all_node_files)
