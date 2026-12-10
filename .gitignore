@@ -30,7 +30,7 @@ gradle-*/
 sqlite*.json
 *.html
 !web/templates/
-!web/templates/*.html
+!web/templates/**/*.html
 
 # Jelly / Node.js
 node_modules/

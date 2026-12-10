@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand text-decoration-none" href="{% url 'workspace' %}">
+            <h2 class="m-0">Cross Language Analysis</h2>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            style="border-color: var(--glass-border);">
+            <i class="fa-solid fa-bars" style="color: var(--text-main); font-size: 1.5rem;"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'workspace' %}active{% endif %}" href="{% url 'workspace' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'callgraph' %}active{% endif %}" href="{% url 'callgraph' %}">Jelly Analysis</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'gasket' %}active{% endif %}" href="{% url 'gasket' %}">Gasket Bridges</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'cross_language' %}active{% endif %}" href="{% url 'cross_language' %}">Cross-Language</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'analyses' %}active{% endif %}" href="/analyses">My History</a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center">
+                <button id="theme-toggle" class="btn btn-link text-info me-3" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <a href="{% url 'myacc' %}" class="me-3 text-decoration-none" style="color: var(--text-main, white);">
+                    {{ user.username }} <i class="fa-regular fa-circle-user"></i>
+                </a>
+
+                <a href="{% url 'notifications' %}" class="position-relative me-3 text-decoration-none"
+                    style="color: var(--text-main, white); cursor: pointer;">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notification-badge"
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.5rem; {% if unread_count == 0 %}display: none;{% endif %}">
+                        {{ unread_count }}
+                    </span>
+                </a>
+
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm">Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>

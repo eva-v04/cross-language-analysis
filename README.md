@@ -20,7 +20,9 @@ Before setting up the project, ensure the following are installed on your system
 ### 1. Clone the Repository
 ```bash
 git clone https://github.com/eva-v04/cross-language-analysis.git
+```
 
+```bash
 cd cross-language-analysis
 ```
 
@@ -44,11 +46,13 @@ The native call graph generator requires `Ghidra 11.2.1` (Ghidra 12+ is not supp
 ### 4. Set Up Jelly & Gasket 
 Install the Node.js dependencies for Jelly and pull the Gasket Docker image:
 ```bash
+#jelly
 cd jelly
 npm install
 npm run build
 cd ..
 
+#gasket
 docker pull grgalex/gasket:0.1.0
 ```
 ### 5. Ensure Script Execution Permissions
