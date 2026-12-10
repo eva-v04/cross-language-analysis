@@ -193,7 +193,7 @@ def run_cross_language_analysis(package_name, package_version=None, analysis_id=
     expected_ghidra_file = os.path.join(settings.BASE_DIR, "static", f"ghidra_{package_name}.json")
     cross_script = os.path.join(settings.BASE_DIR, "analyze_cross.sh")
     jelly_script = os.path.join(settings.BASE_DIR, "analyze_jelly.sh")
-    ghidra_script = "/home/eva/ghidra-callgraph/ghidra.sh"
+    ghidra_script = "/home/eva/Ptuxiakh/ghidra-callgraph/ghidra.sh"
 
     try:
         _update_step(analysis, 10, "Running Gasket Analysis (Extracting Bridges)...")
