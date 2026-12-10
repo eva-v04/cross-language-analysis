@@ -48,52 +48,45 @@
                             <td><b>1. Packages (Dependencies)</b></td>
                             <td class="text-center">{{ stats.packages.ground_truth_total }}</td>
                             <td class="text-center text-info">{{ stats.packages.reachable }}</td>
-                            <td class="text-center"><span class="badge bg-primary px-3 py-2">{{
-                                    stats.packages.coverage_pct }}%</span></td>
+                            <td class="text-center"><span class="badge bg-primary px-3 py-2">{{ stats.packages.coverage_pct }}%</span></td>
                         </tr>
                         <tr>
                             <td><b>2. Files (node_modules)</b></td>
                             <td class="text-center">{{ stats.files.ground_truth_total }}</td>
                             <td class="text-center text-info">{{ stats.files.reachable }}</td>
-                            <td class="text-center"><span class="badge bg-primary px-3 py-2">{{ stats.files.coverage_pct
-                                    }}%</span></td>
+                            <td class="text-center"><span class="badge bg-primary px-3 py-2">{{ stats.files.coverage_pct }}%</span></td>
                         </tr>
                         <tr class="table-info bg-opacity-10">
                             <td><b>3. Combined Total Functions</b></td>
                             <td class="text-center fw-bold">{{ stats.functions.combined_total.total }}</td>
                             <td class="text-center fw-bold text-success">{{ stats.functions.combined_total.reachable }}
                             </td>
-                            <td class="text-center"><span class="badge bg-success px-3 py-2 fs-6">{{
-                                    stats.functions.combined_total.coverage_pct }}%</span></td>
+                            <td class="text-center"><span class="badge bg-success px-3 py-2 fs-6">{{ stats.functions.combined_total.coverage_pct }}%</span></td>
                         </tr>
                         <tr>
                             <td class="ps-4">├─ JS Functions (Regex)</td>
                             <td class="text-center">{{ stats.functions.js_functions.ground_truth_total }}</td>
                             <td class="text-center">{{ stats.functions.js_functions.reachable }}</td>
-                            <td class="text-center"><span class="badge bg-secondary">{{
-                                    stats.functions.js_functions.coverage_pct }}%</span></td>
+                            <td class="text-center"><span class="badge bg-secondary">{{ stats.functions.js_functions.coverage_pct }}%</span></td>
                         </tr>
                         <tr class="table-warning bg-opacity-10">
                             <td class="ps-4">├─ <b>All Native Code</b></td>
                             <td class="text-center fw-bold">{{ stats.functions.native_summary.total }}</td>
                             <td class="text-center fw-bold text-warning">{{ stats.functions.native_summary.reachable }}
                             </td>
-                            <td class="text-center"><span class="badge bg-warning text-dark px-3 py-2">{{
-                                    stats.functions.native_summary.coverage_pct }}%</span></td>
+                            <td class="text-center"><span class="badge bg-warning text-dark px-3 py-2">{{ stats.functions.native_summary.coverage_pct }}%</span></td>
                         </tr>
                         <tr>
                             <td class="ps-5">│&nbsp;&nbsp;├─ Gasket Native</td>
                             <td class="text-center">{{ stats.functions.native_gasket.total }}</td>
                             <td class="text-center">{{ stats.functions.native_gasket.reachable }}</td>
-                            <td class="text-center"><span class="badge bg-dark">{{
-                                    stats.functions.native_gasket.coverage_pct }}%</span></td>
+                            <td class="text-center"><span class="badge bg-dark">{{ stats.functions.native_gasket.coverage_pct }}%</span></td>
                         </tr>
                         <tr>
                             <td class="ps-5">│&nbsp;&nbsp;└─ Ghidra Native</td>
                             <td class="text-center">{{ stats.functions.native_ghidra.total }}</td>
                             <td class="text-center">{{ stats.functions.native_ghidra.reachable }}</td>
-                            <td class="text-center"><span class="badge bg-dark">{{
-                                    stats.functions.native_ghidra.coverage_pct }}%</span></td>
+                            <td class="text-center"><span class="badge bg-dark">{{ stats.functions.native_ghidra.coverage_pct }}%</span></td>
                         </tr>
                     </tbody>
                 </table>
@@ -121,15 +114,11 @@
                         </li>
                         <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
                             <span>Multiple Callees</span>
-                            <span class="badge bg-warning text-dark fs-6">{{
-                                stats.call_graph_metrics.multiple_callees.count }} ({{
-                                stats.call_graph_metrics.multiple_callees.pct }}%)</span>
+                            <span class="badge bg-warning text-dark fs-6">{{stats.call_graph_metrics.multiple_callees.count }} ({{ stats.call_graph_metrics.multiple_callees.pct }}%)</span>
                         </li>
                         <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
                             <span>Native / External</span>
-                            <span class="badge bg-info text-dark fs-6">{{
-                                stats.call_graph_metrics.native_or_external_callees.count }} ({{
-                                stats.call_graph_metrics.native_or_external_callees.pct }}%)</span>
+                            <span class="badge bg-info text-dark fs-6">{{ stats.call_graph_metrics.native_or_external_callees.count }} ({{ stats.call_graph_metrics.native_or_external_callees.pct }}%)</span>
                         </li>
                     </ul>
                 </div>
@@ -149,9 +138,7 @@
                         </li>
                         <li class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
                             <span>Functions with Zero Callers</span>
-                            <span class="badge bg-secondary fs-6">{{
-                                stats.call_graph_metrics.zero_caller_functions.count }} ({{
-                                stats.call_graph_metrics.zero_caller_functions.pct }}%)</span>
+                            <span class="badge bg-secondary fs-6">{{ stats.call_graph_metrics.zero_caller_functions.count }} ({{ stats.call_graph_metrics.zero_caller_functions.pct }}%)</span>
                         </li>
                     </ul>
                 </div>
